@@ -19,6 +19,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+async def root():
+    return {"message": "SHL Assessment Recommender API is running", "docs": "/docs", "health": "/health"}
 
 @app.get("/health")
 async def health():
